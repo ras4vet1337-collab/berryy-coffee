@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="BERRYY COFFEE — авторский кофе, свежие десерты и подарочные наборы в Беслане.">
+  <title>BERRYY COFFEE — уют в каждом глотке</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>tailwind.config={theme:{extend:{colors:{ink:"#0A0A0A",cream:"#FAF3EB"},fontFamily:{sans:["Inter","sans-serif"],display:["Montserrat","sans-serif"]}}}}</script>
+  <style>
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:Inter,sans-serif;color:#0A0A0A}
+    .display{font-family:Montserrat,sans-serif}.marquee-track{display:flex;width:max-content;animation:marquee 24s linear infinite}
+    @keyframes marquee{to{transform:translateX(-50%)}}.art svg{width:100%;height:100%}
+    .menu-card{transition:transform .25s,box-shadow .25s}.menu-card:hover{transform:translateY(-5px);box-shadow:0 14px 35px #00000012}
+    .drawer{transform:translateX(100%);transition:transform .3s ease}.drawer.open{transform:translateX(0)}
+    .overlay{opacity:0;visibility:hidden;transition:.3s}.overlay.open{opacity:1;visibility:visible}
+    .modal-backdrop{opacity:0;visibility:hidden;transition:.2s}.modal-backdrop.open{opacity:1;visibility:visible}
+    button,a{ -webkit-tap-highlight-color:transparent}
+  </style>
+</head>
+<body class="bg-white">
+  <header class="border-b border-black/10">
+    <div class="max-w-7xl mx-auto px-5 h-20 flex items-center justify-between relative">
+      <button id="mobile-menu" class="md:hidden text-2xl" aria-label="Открыть меню">☰</button>
+      <nav id="nav" class="hidden md:flex gap-7 text-xs font-bold uppercase tracking-wider">
+        <a href="#menu" class="hover:opacity-50">Меню</a><a href="#gifts" class="hover:opacity-50">Подарки</a><a href="#contacts" class="hover:opacity-50">Контакты</a>
+      </nav>
+      <a href="#" class="absolute left-1/2 -translate-x-1/2 border-2 border-black px-3 py-2 display font-black text-lg tracking-tight">BERRYY COFFEE</a>
+      <button id="cart-open" class="ml-auto flex items-center gap-2 text-xs font-black uppercase tracking-wide" aria-label="Открыть корзину">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="19" cy="21" r="1"/></svg>
+        <span class="hidden sm:inline">Заказ</span><span id="cart-count" class="bg-black text-white rounded-full w-5 h-5 grid place-items-center text-[10px]">0</span>
+      </button>
+    </div>
+    <div class="bg-black text-white overflow-hidden py-3 text-[11px] font-bold uppercase tracking-[.18em]">
+      <div class="marquee-track"><span class="px-5">СВЕЖАЯ ОБЖАРКА • АВТОРСКИЙ КОФЕ И ДЕСЕРТЫ • ПРЕДЗАКАЗ БЕЗ ОЧЕРЕДИ • BERRYY COFFEE •</span><span class="px-5">СВЕЖАЯ ОБЖАРКА • АВТОРСКИЙ КОФЕ И ДЕСЕРТЫ • ПРЕДЗАКАЗ БЕЗ ОЧЕРЕДИ • BERRYY COFFEE •</span></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="max-w-7xl mx-auto px-5 py-12 md:py-20 grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+      <div class="grid grid-cols-2 gap-3">
+        <a href="#menu" class="bg-[#F6C9D8] min-h-64 p-5 flex flex-col justify-between">
+          <span class="text-[10px] font-black uppercase tracking-widest">01 / To go</span>
+          <div class="art h-36"><svg viewBox="0 0 150 150" fill="none"><path d="M43 48h64l-7 82H50z" fill="#fff" stroke="#0A0A0A" stroke-width="3"/><path d="M40 45h70v9H40z" fill="#0A0A0A"/><path d="M66 45l7-30h8l-5 30" stroke="#0A0A0A" stroke-width="4"/><path d="M57 78h38" stroke="#D85B7D" stroke-width="5"/><path d="M65 95h23" stroke="#D85B7D" stroke-width="5"/></svg></div>
+          <h3 class="display font-black text-xl uppercase leading-none">Кофе<br>с собой ↗</h3>
+        </a>
+        <a href="#gifts" class="bg-[#E8D9B9] min-h-64 p-5 flex flex-col justify-between">
+          <span class="text-[10px] font-black uppercase tracking-widest">02 / Special</span>
+          <div class="art h-36"><svg viewBox="0 0 150 150" fill="none"><path d="M24 66h102v70H24z" fill="#fff" stroke="#0A0A0A" stroke-width="3"/><path d="M18 50h114v20H18z" fill="#D35C42" stroke="#0A0A0A" stroke-width="3"/><path d="M75 50c-45 0-42-42-18-36 16 4 18 36 18 36Zm0 0c45 0 42-42 18-36-16 4-18 36-18 36Z" fill="#F6C9D8" stroke="#0A0A0A" stroke-width="3"/><path d="M75 51v85" stroke="#0A0A0A" stroke-width="3"/></svg></div>
+          <h3 class="display font-black text-xl uppercase leading-none">Новогодние<br>наборы ↗</h3>
+        </a>
+      </div>
+      <div class="md:pl-4">
+        <p class="text-xs font-bold uppercase tracking-[.2em] mb-5">BESLAN • COFFEE & SWEETS</p>
+        <h1 class="display font-black uppercase tracking-tight text-5xl sm:text-6xl lg:text-7xl leading-[.94]">Уют в каждом глотке<span class="text-[#D85B7D]">.</span></h1>
+        <p class="mt-6 text-gray-600 leading-relaxed max-w-md">Любимый кофе, десерты ручной работы и маленькие поводы порадовать себя. Готовим с любовью — забирайте без очереди.</p>
+        <a href="#menu" class="inline-flex bg-black text-white px-8 py-4 mt-8 text-xs font-black uppercase tracking-widest hover:bg-[#D85B7D] transition">Собрать заказ ↗</a>
+      </div>
+    </section>
+
+    <section id="menu" class="max-w-7xl mx-auto px-5 py-14">
+      <div class="flex flex-wrap justify-between items-end gap-5 mb-8">
+        <div><p class="text-xs font-bold uppercase tracking-widest mb-2">Made fresh for you</p><h2 class="display text-4xl md:text-5xl font-black uppercase tracking-tight">Наше меню<span class="text-[#D85B7D]">.</span></h2></div>
+        <div class="flex flex-wrap gap-2" id="filters">
+          <button data-filter="all" class="filter-btn bg-black text-white px-4 py-2 text-[10px] font-bold uppercase">Всё</button>
+          <button data-filter="coffee" class="filter-btn border border-black px-4 py-2 text-[10px] font-bold uppercase">Кофе</button>
+          <button data-filter="dessert" class="filter-btn border border-black px-4 py-2 text-[10px] font-bold uppercase">Десерты</button>
+          <button data-filter="gift" class="filter-btn border border-black px-4 py-2 text-[10px] font-bold uppercase">Наборы</button>
+        </div>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <article class="menu-card bg-cream p-4" data-category="coffee"><div class="art bg-[#E9D9C8] aspect-square p-5"><svg viewBox="0 0 200 200" fill="none"><path d="M42 76h112l-12 93H54z" fill="#fff" stroke="#0A0A0A" stroke-width="4"/><path d="M44 73h109v12H44z" fill="#0A0A0A"/><path d="M62 111c12-30 40-30 52 0-14 17-38 17-52 0Z" fill="#D3A37F"/><path d="M83 109c10-13 21-13 31 0" stroke="#fff" stroke-width="5"/></svg></div><div class="pt-4"><div class="flex justify-between gap-2"><h3 class="display font-black uppercase">Капучино</h3><b>180 ₽</b></div><p class="text-xs text-gray-500 mt-2">Нежная молочная пена и двойной эспрессо.</p><div class="flex gap-2 mt-5"><button class="add-to-cart bg-black text-white px-3 py-3 text-[10px] font-bold uppercase flex-1" data-id="cappuccino" data-name="Капучино" data-price="180">В предзаказ</button><button class="details-btn border border-black px-3 text-[10px] font-bold uppercase" data-title="Капучино" data-description="Двойной эспрессо и бархатистое молоко. Классика, которая всегда к месту.">Подробнее</button></div></div></article>
+        <article class="menu-card bg-cream p-4" data-category="coffee"><div class="art bg-[#EAD4B8] aspect-square p-5"><svg viewBox="0 0 200 200" fill="none"><path d="M43 78h112l-12 91H55z" fill="#F4D9B4" stroke="#0A0A0A" stroke-width="4"/><path d="M43 73h114v14H43z" fill="#0A0A0A"/><path d="M62 100c20-16 56-16 76 0M66 119c18-13 50-13 68 0" stroke="#B9783F" stroke-width="9" stroke-linecap="round"/><path d="M92 54c-8-15 9-18 1-33" stroke="#0A0A0A" stroke-width="3" stroke-linecap="round"/></svg></div><div class="pt-4"><div class="flex justify-between gap-2"><h3 class="display font-black uppercase">Карамельный раф</h3><b>240 ₽</b></div><p class="text-xs text-gray-500 mt-2">Сливочный кофе с карамельными нотами.</p><div class="flex gap-2 mt-5"><button class="add-to-cart bg-black text-white px-3 py-3 text-[10px] font-bold uppercase flex-1" data-id="raf" data-name="Карамельный раф" data-price="240">В предзаказ</button><button class="details-btn border border-black px-3 text-[10px] font-bold uppercase" data-title="Карамельный раф" data-description="Эспрессо, нежные сливки и мягкая карамельная сладость.">Подробнее</button></div></div></article>
+        <article class="menu-card bg-cream p-4" data-category="dessert"><div class="art bg-[#F2D4D2] aspect-square p-5"><svg viewBox="0 0 200 200" fill="none"><path d="m35 139 65-103 66 103H35Z" fill="#F7E6C8" stroke="#0A0A0A" stroke-width="4"/><path d="m55 108 45-72 46 72H55Z" fill="#FFF8EA"/><path d="M35 139h131v18H35z" fill="#DDA66E" stroke="#0A0A0A" stroke-width="4"/><path d="M100 36c-13-13-26 4-13 13 6 5 13 7 13 7s7-2 13-7c13-9 0-26-13-13Z" fill="#D85B7D"/></svg></div><div class="pt-4"><div class="flex justify-between gap-2"><h3 class="display font-black uppercase">Чизкейк Нью-Йорк</h3><b>260 ₽</b></div><p class="text-xs text-gray-500 mt-2">Кремовая текстура на хрустящей основе.</p><div class="flex gap-2 mt-5"><button class="add-to-cart bg-black text-white px-3 py-3 text-[10px] font-bold uppercase flex-1" data-id="cheesecake" data-name="Чизкейк Нью-Йорк" data-price="260">В предзаказ</button><button class="details-btn border border-black px-3 text-[10px] font-bold uppercase" data-title="Чизкейк Нью-Йорк" data-description="Нежный сливочный чизкейк на рассыпчатой песочной основе.">Подробнее</button></div></div></article>
+        <article class="menu-card bg-cream p-4" data-category="gift"><div class="art bg-[#E7DCCB] aspect-square p-5"><svg viewBox="0 0 200 200" fill="none"><path d="M35 70h130v100H35z" fill="#fff" stroke="#0A0A0A" stroke-width="4"/><path d="M28 58h144v22H28z" fill="#D85B7D" stroke="#0A0A0A" stroke-width="4"/><path d="M100 59V170M57 105h24v40H57zM119 105h24v40h-24z" stroke="#0A0A0A" stroke-width="3"/><path d="M100 58c-42 0-37-35-17-30 13 3 17 30 17 30Zm0 0c42 0 37-35 17-30-13 3-17 30-17 30Z" fill="#F2B9CA" stroke="#0A0A0A" stroke-width="3"/></svg></div><div class="pt-4"><div class="flex justify-between gap-2"><h3 class="display font-black uppercase">Новогодний бокс</h3><b>890 ₽</b></div><p class="text-xs text-gray-500 mt-2">Дрип-кофе в подарочной упаковке.</p><div class="flex gap-2 mt-5"><button class="add-to-cart bg-black text-white px-3 py-3 text-[10px] font-bold uppercase flex-1" data-id="dripbox" data-name="Новогодний бокс дрип-кофе" data-price="890">В предзаказ</button><button class="details-btn border border-black px-3 text-[10px] font-bold uppercase" data-title="Новогодний бокс дрип-кофе" data-description="Подарочный набор дрип-кофе — маленький ритуал хорошего утра.">Подробнее</button></div></div></article>
+      </div>
+    </section>
+
+    <section id="gifts" class="bg-[#FAF3EB] py-16">
+      <div class="max-w-7xl mx-auto px-5"><p class="text-xs font-bold uppercase tracking-widest mb-2">A little joy to share</p><h2 class="display text-4xl md:text-5xl font-black uppercase tracking-tight mb-8">Подарки и наборы<span class="text-[#D85B7D]">.</span></h2>
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="relative bg-[#EBC6C9] h-72 p-6 flex items-end"><span class="absolute top-6 right-6 text-7xl">☕</span><h3 class="display text-2xl font-black uppercase">С собой<br>в офис ↗</h3></div>
+          <div class="relative bg-[#E4D4B8] h-72 p-6 flex items-end"><span class="absolute top-6 right-6 text-7xl">🎁</span><h3 class="display text-2xl font-black uppercase">Подарочный<br>бокс ↗</h3></div>
+          <div class="relative bg-[#E9D7CA] h-72 p-6 flex items-end"><span class="absolute top-6 right-6 text-7xl">🍰</span><h3 class="display text-2xl font-black uppercase">Сладкий<br>комплимент ↗</h3></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacts" class="bg-black text-white py-12">
+    <div class="max-w-7xl mx-auto px-5 grid md:grid-cols-3 gap-8">
+      <div><div class="display font-black text-2xl border-2 border-white inline-block px-3 py-2">BERRYY COFFEE</div><p class="text-xs text-white/50 mt-4">Хороший кофе. Хорошее настроение.</p></div>
+      <div><h3 class="font-black uppercase text-xs tracking-widest mb-4">Наши кофейни</h3><p class="text-sm mb-2">Беслан, ул. Мира, 1</p><p class="text-sm">Беслан, ул. Дзарахохова, 37</p></div>
+      <div><h3 class="font-black uppercase text-xs tracking-widest mb-4">Ждём каждый день</h3><p class="text-sm">08:00 — 23:00</p><p class="text-xs text-white/50 mt-5">© 2026 BERRYY COFFEE</p></div>
+    </div>
+  </footer>
+
+  <div id="cart-overlay" class="overlay fixed inset-0 bg-black/50 z-40"></div>
+  <aside id="cart-drawer" class="drawer fixed top-0 right-0 z-50 bg-white w-full max-w-md h-full flex flex-col shadow-2xl" aria-label="Корзина предзаказа">
+    <div class="p-6 border-b flex justify-between items-center"><h2 class="display font-black text-2xl uppercase">Твой заказ<span class="text-[#D85B7D]">.</span></h2><button id="cart-close" class="text-3xl" aria-label="Закрыть корзину">×</button></div>
+    <div id="cart-items" class="p-6 flex-1 overflow-y-auto"><p id="cart-empty" class="text-sm text-gray-500">Пока здесь пусто. Самое время выбрать любимое.</p></div>
+    <form id="checkout-form" class="p-6 border-t space-y-4">
+      <label class="block text-xs font-bold uppercase">Где забрать<select id="pickup-store" required class="mt-2 w-full border border-black p-3 bg-white text-sm"><option value="ул. Мира, 1">Беслан, ул. Мира, 1</option><option value="ул. Дзарахохова, 37">Беслан, ул. Дзарахохова, 37</option></select></label>
+      <label class="block text-xs font-bold uppercase">Время готовности<input id="pickup-time" type="time" min="08:00" max="23:00" required class="mt-2 w-full border border-black p-3 text-sm"></label>
+      <div class="flex justify-between font-black uppercase text-sm"><span>Итого</span><span id="cart-total">0 ₽</span></div>
+      <button type="submit" class="bg-black text-white w-full py-4 text-xs font-black uppercase tracking-widest hover:bg-[#D85B7D] transition">Отправить заявку ↗</button>
+      <p class="text-[10px] text-gray-400 text-center">Заявка сформируется для отправки через доступный мессенджер.</p>
+    </form>
+  </aside>
+
+  <div id="info-modal" class="modal-backdrop fixed inset-0 z-[60] bg-black/60 p-5 grid place-items-center">
+    <div class="bg-white max-w-md w-full p-7 relative"><button id="modal-close" class="absolute right-5 top-4 text-3xl" aria-label="Закрыть">×</button><p class="text-xs font-bold uppercase tracking-widest mb-3">BERRYY / Details</p><h2 id="modal-title" class="display text-3xl font-black uppercase mb-4"></h2><p id="modal-description" class="text-sm text-gray-600 leading-relaxed"></p></div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
